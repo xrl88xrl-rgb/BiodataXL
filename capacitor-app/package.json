@@ -1,0 +1,19 @@
+{
+  "name": "libros-cirugia-capacitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Empaquetado Capacitor (Android) para la app Libros Cirugia/Bioestadistica.",
+  "scripts": {
+    "cap:sync": "npx cap sync",
+    "cap:add:android": "npx cap add android",
+    "cap:open:android": "npx cap open android",
+    "cap:copy": "npx cap copy"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
