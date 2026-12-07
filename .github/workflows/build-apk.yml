@@ -5,56 +5,39 @@ on:
   push:
     branches: [main, master]
 
+permissions:
+  contents: read
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: capacitor-app
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - uses: android-actions/setup-android@v3
+
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
-          name: libros-app-debug-apk
+          name: biodataxl-debug-apk
           path: capacitor-app/android/app/build/outputs/apk/debug/app-debug.apk
-- Si en la raíz del repo están directamente package.json, www/, capacitor.config.json (subiste el contenido de capacitor-app) usa este (mismo pero sin working-directory y con ruta de artefacto android/app/build/outputs/apk/debug/app-debug.apk):
-name: Build Android APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [main, master]
-
-jobs:
-  build-apk:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: npm install
-      - run: npx cap add android
-      - run: npx cap sync android
-      - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: libros-app-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
